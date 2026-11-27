@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Admin – ClearView</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+body{background:var(--bg)}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login .form-card{width:100%;max-width:420px}
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 1 240px;max-width:100%;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.side .brand small{display:block;font-size:12px;color:var(--on-dark-2);font-weight:400}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tab{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:12px 14px;min-height:44px;border:0;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;background:transparent;color:var(--on-dark)}
+.tab:hover{background:var(--navy-3)}
+.tab[aria-selected=true]{background:var(--blue);color:#fff}
+.tab .count{background:var(--accent);color:var(--navy);font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:0 8px;font-size:14px;color:var(--on-dark-2)}
+.side .bottom a,.side .bottom button{color:var(--on-dark);background:none;border:0;padding:0;text-align:left;cursor:pointer;font-size:14px}
+.main{flex:999 1 560px;min-width:0;padding:32px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:640px){.main{padding:18px}.side{padding:16px}.tabs{flex-direction:row;flex-wrap:wrap}.tab{width:auto}}
+.page-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.page-title h1{font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat span{font-size:14px;color:var(--muted)}.stat strong{font-family:var(--display);font-size:30px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.panel h2{font-size:19px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar input[type=search]{padding:10px 14px;border:1px solid var(--line-2);border-radius:999px;min-height:44px;min-width:220px}
+.status{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.s-pending{background:#FFF1D6;color:#8A5A00}.s-confirmed{background:var(--blue-soft);color:var(--blue-dark)}
+.s-completed{background:#DDF3E5;color:#1F6B40}.s-cancelled{background:#FDE4E1;color:var(--red)}.s-new{background:#FFF1D6;color:#8A5A00}.s-done{background:#EEF1F4;color:var(--muted)}
+td .small{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn-green{background:var(--green-dark);color:#fff}.btn-green:hover{color:#fff}
+.btn-red{background:#fff;color:var(--red);border:1px solid #F3C7C3}
+.detail{background:var(--bg);border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:14px}
+.detail b{display:block;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs img{width:88px;height:88px;object-fit:cover;border-radius:10px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.photo-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center}
+.photo-card img{width:130px;height:86px;object-fit:cover;border-radius:10px;flex:none}
+.mini{width:58px;height:84px;flex:none;border:1px solid var(--line-2);border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:3px}
+.mini i{display:block;height:8px;border-radius:2px;background:var(--line)}.mini i.on{height:14px;background:var(--accent)}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days button{min-width:64px;min-height:44px;border-radius:10px;font-weight:700;cursor:pointer;border:1px solid var(--line-2);background:#fff;color:#8A99AA;text-decoration:line-through}
+.days button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+input.price{width:110px;padding:10px;border:1px solid var(--line-2);border-radius:8px}
+.inline-edit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.inline-edit input,.inline-edit select{padding:8px;border:1px solid var(--line-2);border-radius:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login" id="login-view" hidden>
+<form class="form-card" id="login-form">
+  <div class="stack" style="gap:6px"><h1 style="font-size:26px">Owner login</h1><p class="muted">Sign in to manage bookings, quotes, photos and prices.</p></div>
+  <label class="field">Email<input name="email" type="email" required autocomplete="username"></label>
+  <label class="field">Password<input name="password" type="password" required autocomplete="current-password"></label>
+  <div id="login-msg" class="alert err" hidden role="alert"></div>
+  <button class="btn btn-blue" type="submit">Sign in</button>
+  <button class="more" type="button" id="forgot" style="background:none;border:0;cursor:pointer;color:var(--blue);font-weight:600">Forgot password?</button>
+  <a class="more" href="/" style="text-align:center;font-size:14px">← Back to website</a>
+</form>
+<form class="form-card" id="reset-form" hidden>
+  <h1 style="font-size:24px">Choose a new password</h1>
+  <label class="field">New password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+  <div id="reset-msg" class="alert" hidden role="alert"></div>
+  <button class="btn btn-blue" type="submit">Save new password</button>
+</form>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="app" id="app-view" hidden>
+<aside class="side">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7FB3FF" stroke-width="2" aria-hidden="true"><path d="M12 2.7s6 6.6 6 11.3a6 6 0 0 1-12 0c0-4.7 6-11.3 6-11.3z"/></svg>
+    <div><strong style="font-family:var(--display);font-size:17px">ClearView</strong><small>Owner dashboard</small></div></div>
+  <nav class="tabs" role="tablist" aria-label="Admin sections">
+    <button class="tab" role="tab" data-tab="bookings">Bookings <span class="count" id="count-pending" hidden></span></button>
+    <button class="tab" role="tab" data-tab="quotes">Quote requests <span class="count" id="count-quotes" hidden></span></button>
+    <button class="tab" role="tab" data-tab="photos">Website photos</button>
+    <button class="tab" role="tab" data-tab="prices">Services &amp; prices</button>
+    <button class="tab" role="tab" data-tab="settings">Booking settings</button>
+  </nav>
+  <div class="bottom"><a href="/" target="_blank" rel="noopener">View website ↗</a><span id="who"></span><button type="button" id="logout">Log out</button></div>
+</aside>
+<main class="main" id="main"></main>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="/config.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>
